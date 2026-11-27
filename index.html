@@ -107,6 +107,9 @@ input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #E5E7EB;borde
 #reelTop{pointer-events:none}#reelTop button{pointer-events:auto}
 .uav{background-size:cover;background-position:center}
 .rp-av{position:relative}.rp-av.rp-own{cursor:pointer}.rp-av.rp-own::after{content:"📷";position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid #ddd;font-size:14px;display:flex;align-items:center;justify-content:center}
+#reelTop{gap:6px}#reelTop b{flex:1}#reelTop button{font-size:12px;padding:8px 10px}#reelMode{background:rgba(255,255,255,.25)!important;color:#fff!important}
+.reel-viral{position:absolute;top:60px;left:12px;background:linear-gradient(90deg,#FF4D00,#FF9800);color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;z-index:4}
+.trend-badge{font-size:10px;font-weight:800;color:#fff;background:linear-gradient(90deg,#FF4D00,#FF9800);padding:1px 6px;border-radius:3px}
 </style></head><body>
 <header><div><h2 onclick="secretAdminTap()">🛍️ HANLI BZR</h2><p>Meerut Ka Apna Bazaar</p><button class="youtube-link" onclick="openExternal('https://youtube.com/@hanli_bzr?si=mCWtui-O2gvXiOws')">▶ YouTube - @hanli_bzr</button></div><div class="header-right"><button id="custLoginBtn" class="cust-login-btn" onclick="openCustProfile()">👤 Login</button><button onclick="shareShop()">↗ Share</button></div></header>
 <section id="home" class="page active"><div class="banner"><h2>WELCOME TO HANLI BZR</h2><p>Direct Seller Se Kharido</p><p>5 Photo Dekho - Front, Back, Side Sab Clear</p></div>
@@ -128,7 +131,7 @@ input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #E5E7EB;borde
 <section id="adminStats" class="page"><button onclick="showPage('admin')" style="background:#F3F4F6;padding:10px 15px">← Back To Admin</button><h2 class="title">📊 Hanli Bzr - Total Hisaab</h2><div class="box" style="background:#0B3D2E;color:#fff;text-align:center"><h3 style="color:#fff">Mera Bazaar Kitna Bada Ho Gaya?</h3></div><div class="box" style="text-align:center"><h3>🏪 Total Sellers Join Hue</h3><p style="font-size:32px;font-weight:800;color:#0B3D2E" id="statSellers">0</p></div><div class="box" style="text-align:center"><h3>🛍️ Total Customers Join Hue</h3><p style="font-size:32px;font-weight:800;color:#0B3D2E" id="statCustomers">0</p></div><div class="box" style="text-align:center;background:#FFFBEA;border:2px solid #C9A227"><h3>👥 TOTAL FOLLOWERS - Sab Milake</h3><p style="font-size:40px;font-weight:800;color:#0B3D2E" id="statFollowers">0</p><p style="font-size:12px;color:#666">Seller + Customer Followers = Total Yahan Show Hoga!</p></div><div class="box"><h3>📦 Baaki Hisaab</h3><p>📦 Products: <b id="statProducts">0</b></p><p>🛒 Orders: <b id="statOrders">0</b></p><p>👁️ Views: <b id="statViews">0</b></p><p>💰 Sale: ₹<b id="statSale">0</b></p><p>💳 Paid: ₹<b id="statPaid">0</b> | 💵 COD: ₹<b id="statCod">0</b></p></div><div class="box"><h3>🏪 Sellers Ki List</h3><div id="statSellerList">Loading...</div></div><div class="box"><h3>👥 Customers Ki List</h3><div id="statCustomerList">Loading...</div></div><button class="mainbtn green" onclick="loadAdminStats()">🔄 Refresh Karo</button></section>
 <section id="orders" class="page"><h2 class="title">Orders</h2><div class="box" style="background:#0B3D2E;color:#fff"><p>Orders: <b id="totalOrders">0</b> | Sale: ₹<b id="totalSale">0</b></p><p style="color:#FDE68A">Mera Commission: ₹<b id="totalComm">0</b></p><p>Seller ko Dena Hai: ₹<b id="toSeller">0</b></p><p>💳 Paid: ₹<b id="totalPaidOnline">0</b> | 💵 COD: ₹<b id="totalCod">0</b></p></div><div style="display:flex;gap:6px;margin-bottom:10px;padding:0 8px"><button class="chip" onclick="filterOrders('All')">All</button><button class="chip" onclick="filterOrders('Pending')">Pending</button><button class="chip" onclick="filterOrders('Accepted')">Accepted</button><button class="chip" onclick="filterOrders('Shipped')">Shipped</button><button class="chip" onclick="filterOrders('Delivered')">Delivered</button><button class="chip" onclick="filterOrders('PAID')">💳 Paid Only</button></div><div id="orderList"><p style="text-align:center;color:#888">Abhi koi order nahi hai.</p></div></section>
 <section id="myorders" class="page"><h2 class="title" style="text-align:center">MY ORDERS</h2><div class="box" id="mySavedAddrBox" style="display:none"></div><div class="searchBox"><input id="myOrderPhone" type="tel" maxlength="10" placeholder="Apna Mobile Number Daalo"><button class="orange" onclick="loadMyOrders()">Dekho</button></div><div id="myOrderList"></div></section>
-<section id="reels" class="page"><div id="reelTop"><b>🎬 Reels</b><button onclick="reelOpenUp()">➕ Reel Daalo</button></div><div id="reelFeed"></div></section>
+<section id="reels" class="page"><div id="reelTop"><b>🎬 Reels</b><button id="reelMode" onclick="reelMode()">🔥 For You</button><button onclick="reelOpenUp()">➕ Reel Daalo</button></div><div id="reelFeed"></div></section>
 <div id="reelUpModal"><div class="addr-box"><h3>🎬 Apni Reel Daalo</h3>
 <input id="reelFile" type="file" accept="video/*"><input id="reelCap" maxlength="150" placeholder="Reel ka caption likho">
 <p id="reelProg" style="font-size:13px;margin-top:6px"></p>
@@ -236,9 +239,39 @@ document.getElementById("pPrice").addEventListener("input",function(){let p=pars
 window.addProduct=async function(){try{if(!currentSeller)return;let name=document.getElementById("pName").value.trim();let price=Number(document.getElementById("pPrice").value);let category=document.getElementById("pCategory").value;let sellerPhone=document.getElementById("pSellerPhone").value.trim();if(!/^[0-9]{10}$/.test(sellerPhone)){alert("Phone Number Daalo!");return}let sizes=[...document.querySelectorAll("#sizeChecks input:checked")].map(c=>c.value);if(sizes.length==0)sizes=["Free Size"];if(!name||price<=0){alert("Name aur Price bharo");return}if(selectedImages.length===0){alert("Pehle Photo chuno!");return}await addDoc(collection(db,"products"),{name:name,price:price,category:category,sizes:sizes,images:selectedImages,image:selectedImages[0],seller:currentSeller.name,sellerUid:auth.currentUser.uid,sellerId:currentSeller.sellerId,sellerMobile:sellerPhone,city:currentSeller.city,approved:false,views:0,createdAt:serverTimestamp()});document.getElementById("productMsg").innerText="✅ Product Upload Ho Gaya! Admin Approve Karega!";document.getElementById("pName").value="";document.getElementById("pPrice").value="";document.getElementById("pImageFile").value="";selectedImages=[];document.getElementById("previewMulti").style.display="none";document.getElementById("photoCountText").innerText="";loadMyProducts()}catch(e){document.getElementById("productMsg").innerText=e.message}};
 window.deleteProduct=async function(id,name){if(!confirm("Pakka Delete karna hai? "+name))return;try{await deleteDoc(doc(db,"products",id));alert("Delete Ho Gaya!");loadMyProducts();loadProducts()}catch(e){alert(e.message)}};
 async function loadMyProducts(){if(!auth.currentUser)return;let q=query(collection(db,"products"),where("sellerUid","==",auth.currentUser.uid));let snap=await getDocs(q);let html="";let total=0,value=0,approved=0,pending=0,totalViews=0;snap.forEach(d=>{let p=d.data();total++;value+=Number(p.price||0);totalViews+=Number(p.views||0);if(p.approved)approved++;else pending++;let imgs=getProductImages(p);html+=`<div class="inv-item"><img src="${imgs[0]}" onclick="openZoomById('${d.id}')"><div style="padding:8px 6px"><h4>${escapeHTML(p.name)}</h4><p style="font-weight:800">₹${p.price}</p><span class="view-badge">👁️ ${p.views||0} Views</span><p style="font-size:11px;color:#6B7280">${p.approved?"Approved ✅":"Pending - Admin Approve Karega"}</p><button class="del-btn" onclick="deleteProduct('${d.id}','${escapeHTML(p.name)}')">🗑️ Delete</button></div></div>`});document.getElementById("myProducts").innerHTML=html||"Abhi koi Product nahi hai.";document.getElementById("invTotal").innerText=total;document.getElementById("invValue").innerText=value;document.getElementById("invApproved").innerText=approved;document.getElementById("invPending").innerText=pending;document.getElementById("invViews").innerText=totalViews;document.getElementById("dashViews").innerText=totalViews;document.getElementById("dashViews2").innerText=totalViews+" ›";document.getElementById("dashTotalProd").innerText=total;if(currentSeller)document.getElementById("dashFollowers").innerText=followersCache[currentSeller.uid]!==undefined?followersCache[currentSeller.uid]:Number(currentSeller.followers||0);let invF=document.getElementById("invFollowers");if(invF&&currentSeller)invF.innerText=followersCache[currentSeller.uid]!==undefined?followersCache[currentSeller.uid]:Number(currentSeller.followers||0)}
-window.loadProducts=async function(){try{let q=query(collection(db,"products"),where("approved","==",true));let snap=await getDocs(q);allProductsCache=[];snap.forEach(d=>{allProductsCache.push({id:d.id,...d.data()})});try{let ss=await getDocs(collection(db,"sellers"));ss.forEach(d=>{let s=d.data();if(s.uid)followersCache[s.uid]=Number(s.followers||0)})}catch(e){}renderHome(allProductsCache);updateCategoryCounts();let tv=document.getElementById("adminTotalViews");if(tv){let t=0;allProductsCache.forEach(p=>t+=Number(p.views||0));tv.innerText=t}}catch(e){document.getElementById("homeProducts").innerText=e.message}};
+/* ===== CATALOGUE ALGORITHM ===== */
+function prodTs(p){try{return p.createdAt&&p.createdAt.toMillis?p.createdAt.toMillis():0}catch(e){return 0}}
+const isTrendingP=p=>Number(p.orders||0)>=3||Number(p.views||0)>=200;
+function trackProd(p){
+ try{
+  let pr=JSON.parse(localStorage.getItem("hanliCatPref")||"{}");const c=p.category||"Other";pr[c]=(pr[c]||0)+1;localStorage.setItem("hanliCatPref",JSON.stringify(pr));
+  let sn=JSON.parse(localStorage.getItem("hanliProdSeen")||"[]");if(!sn.includes(p.id)){sn.push(p.id);if(sn.length>300)sn=sn.slice(-300);localStorage.setItem("hanliProdSeen",JSON.stringify(sn))}
+ }catch(e){}
+}
+function rankProducts(list){
+ let pr={},sn=[];try{pr=JSON.parse(localStorage.getItem("hanliCatPref")||"{}");sn=JSON.parse(localStorage.getItem("hanliProdSeen")||"[]")}catch(e){}
+ const tot=Object.values(pr).reduce((a,b)=>a+b,0),now=Date.now();
+ const score=p=>{
+  const v=Number(p.views||0),o=Number(p.orders||0);
+  const days=Math.max(0,(now-(prodTs(p)||now))/86400000);
+  const conv=(o*10)/(v+10);                                  // dekhne walon me se kitno ne kharida
+  const pop=Math.log10(v+o*10+1);                            // popularity
+  const fresh=(v<20&&days<7)?5:0;                            // naye product ko pehla mauka
+  const fol=Math.log10(getFollowersCount(p)+1)*1.5;          // popular dukaan ka product
+  const aff=tot?(pr[p.category]||0)/tot*4:0;                 // customer ko jo category pasand hai
+  const ph=getProductImages(p).length>=5?1:0;                // 5 photo wale product
+  let x=(conv*10+pop+fresh+fol+aff+ph)/Math.pow(days/7+1,0.6);  // purana product dheere dheere neeche
+  if(sn.includes(p.id))x*=0.6;                               // dekha hua thoda neeche
+  return x*(0.9+Math.random()*0.2);                          // thoda random
+ };
+ const sorted=list.map(p=>({p:p,x:score(p)})).sort((a,b)=>b.x-a.x).map(o=>o.p);
+ const out=[],rest=[...sorted];                               // ek hi seller ke product lagatar na aayein
+ while(rest.length){let i=rest.slice(0,5).findIndex(p=>!out.length||p.sellerUid!==out[out.length-1].sellerUid);if(i<0)i=0;out.push(rest.splice(i,1)[0])}
+ return out;
+}
+window.loadProducts=async function(){try{let q=query(collection(db,"products"),where("approved","==",true));let snap=await getDocs(q);allProductsCache=[];snap.forEach(d=>{allProductsCache.push({id:d.id,...d.data()})});try{let ss=await getDocs(collection(db,"sellers"));ss.forEach(d=>{let s=d.data();if(s.uid)followersCache[s.uid]=Number(s.followers||0)})}catch(e){}allProductsCache=rankProducts(allProductsCache);renderHome(allProductsCache);updateCategoryCounts();let tv=document.getElementById("adminTotalViews");if(tv){let t=0;allProductsCache.forEach(p=>t+=Number(p.views||0));tv.innerText=t}}catch(e){document.getElementById("homeProducts").innerText=e.message}};
 // CARD - VIEWS + FOLLOWERS + FOLLOW BUTTON EK JAGAH
-function productCard(p){let imgs=getProductImages(p);let sName=escapeHTML(p.seller||"Seller");let sId=escapeHTML(p.sellerId||"");let sUid=escapeHTML(p.sellerUid||"");let sCity=escapeHTML(p.city||"");let followers=getFollowersCount(p);let views=Number(p.views||0);let isF=isFollowing(p.sellerUid||"");return `<div class="product"><img src="${imgs[0]}" onclick="openZoomById('${p.id}')" onerror="this.src='https://placehold.co/400x400?text=Hanli+Bzr'"><div class="product-info"><h4 onclick="openZoomById('${p.id}')">${escapeHTML(p.name)}</h4><span class="sellerLink" onclick="event.stopPropagation();openShop('${sUid}','${sName}','${sCity}','${sId}')">🏪 ${sName} • ${sId} ›</span><div class="price">₹${p.price} <span class="upi-badge">UPI</span></div><div class="view-follow-row"><span>👁️ <b>${views}</b> Views</span><span>👥 <b>${formatFollowers(followers)}</b> Followers</span><button class="follow-mini ${isF?'following':''}" onclick="event.stopPropagation();doFollow('${sUid}',this)">${isF?'✓ Following':'+ Follow'}</button></div></div></div>`}
+function productCard(p){let imgs=getProductImages(p);let sName=escapeHTML(p.seller||"Seller");let sId=escapeHTML(p.sellerId||"");let sUid=escapeHTML(p.sellerUid||"");let sCity=escapeHTML(p.city||"");let followers=getFollowersCount(p);let views=Number(p.views||0);let isF=isFollowing(p.sellerUid||"");return `<div class="product"><img src="${imgs[0]}" onclick="openZoomById('${p.id}')" onerror="this.src='https://placehold.co/400x400?text=Hanli+Bzr'"><div class="product-info"><h4 onclick="openZoomById('${p.id}')">${escapeHTML(p.name)}</h4><span class="sellerLink" onclick="event.stopPropagation();openShop('${sUid}','${sName}','${sCity}','${sId}')">🏪 ${sName} • ${sId} ›</span><div class="price">₹${p.price} <span class="upi-badge">UPI</span>${isTrendingP(p)?'<span class="trend-badge">🔥 Trending</span>':""}</div><div class="view-follow-row"><span>👁️ <b>${views}</b> Views</span><span>👥 <b>${formatFollowers(followers)}</b> Followers</span><button class="follow-mini ${isF?'following':''}" onclick="event.stopPropagation();doFollow('${sUid}',this)">${isF?'✓ Following':'+ Follow'}</button></div></div></div>`}
 function renderHome(list){document.getElementById("homeCount").innerText=list.length+" Catalogue";document.getElementById("homeProducts").innerHTML=list.map(p=>productCard(p)).join("")||"<p>Abhi Products Available Nahi Hain.</p>"}
 function matchesSearch(p,text){if(!text)return true;let t=text.toLowerCase();return (p.name||"").toLowerCase().includes(t)||(p.category||"").toLowerCase().includes(t)||(p.seller||"").toLowerCase().includes(t)}
 window.doSearch=function(text){let f=allProductsCache.filter(p=>matchesSearch(p,text));if(currentFilter!=="All")f=f.filter(p=>p.category===currentFilter);renderHome(f)};
@@ -246,7 +279,7 @@ window.doSearchPage=function(text){let f=allProductsCache.filter(p=>matchesSearc
 window.filterCategory=function(cat,btn){currentFilter=cat;document.querySelectorAll("#homeChips .chip").forEach(c=>c.classList.remove("active"));if(btn)btn.classList.add("active");let text=document.getElementById("homeSearch").value;let f=allProductsCache.filter(p=>matchesSearch(p,text));if(cat!=="All")f=f.filter(p=>p.category===cat);renderHome(f)};
 window.openCategory=function(cat){showPage('category');document.getElementById("catTitle").style.display="block";document.getElementById("catTitle").innerText=cat==="All"?"All India Products":"📂 "+cat;let list=cat==="All"?allProductsCache:allProductsCache.filter(p=>p.category===cat);document.getElementById("catResults").innerHTML=list.map(p=>productCard(p)).join("")||"<p>Is category me koi product nahi hai.</p>"};
 function updateCategoryCounts(){["Kurti","Saree","Suit","Jeans","Pants","Lehenga","Other"].forEach(c=>{let el=document.getElementById("count-"+c);if(el)el.innerText=allProductsCache.filter(p=>p.category===c).length+" Products"});let all=document.getElementById("count-All");if(all)all.innerText=allProductsCache.length+" Products"}
-window.openZoomById=async function(id){let p=allProductsCache.find(x=>x.id===id);if(!p){let snap=await getDoc(doc(db,"products",id));if(snap.exists()){p={id:id,...snap.data()}}else return}currentZoomProduct=p;let sizes=p.sizes||["Free Size"];selectedSize=sizes[0];let imgs=getProductImages(p);document.getElementById("zoomImg").src=imgs[0];document.getElementById("zoomThumbs").innerHTML=imgs.map((src,i)=>`<img src="${src}" class="${i===0?'active':''}" onclick="changeZoomPhoto(${i},this)">`).join("");document.getElementById("zoomName").innerText=p.name+" • Size: "+sizes.join(", ")+" • 📸 "+imgs.length+" Photo • 👁️ "+(Number(p.views||0)+1)+" Views • 👥 "+formatFollowers(getFollowersCount(p))+" Followers";document.getElementById("zoomPrice").innerText="₹"+p.price+" • 📸 "+imgs.length+" Photo - Wahi Seller Rate!";document.getElementById("zoomViews").innerText=(Number(p.views||0)+1);let c=calcCommission(p.price||0);document.getElementById("zoomComm").innerHTML=`Size Chuno: Neeche size dabao<br>Price: <b>₹${p.price}</b> - Ek Rupya Bhi Kam Nahi!<br>Owner Commission: <b>₹${c.comm}</b> | Seller ko: <b>₹${c.sellerGets}</b>`;document.getElementById("zoomSizes").innerHTML=sizes.map(s=>`<button class="size-btn ${s===selectedSize?'active':''}" onclick="selectZoomSize(this,'${s}')">${s}</button>`).join("");document.getElementById("zoomModal").classList.add("show");document.body.style.overflow="hidden";try{await updateDoc(doc(db,"products",id),{views:increment(1)});p.views=(Number(p.views||0)+1)}catch(e){}};
+window.openZoomById=async function(id){let p=allProductsCache.find(x=>x.id===id);if(!p){let snap=await getDoc(doc(db,"products",id));if(snap.exists()){p={id:id,...snap.data()}}else return}currentZoomProduct=p;trackProd(p);let sizes=p.sizes||["Free Size"];selectedSize=sizes[0];let imgs=getProductImages(p);document.getElementById("zoomImg").src=imgs[0];document.getElementById("zoomThumbs").innerHTML=imgs.map((src,i)=>`<img src="${src}" class="${i===0?'active':''}" onclick="changeZoomPhoto(${i},this)">`).join("");document.getElementById("zoomName").innerText=p.name+" • Size: "+sizes.join(", ")+" • 📸 "+imgs.length+" Photo • 👁️ "+(Number(p.views||0)+1)+" Views • 👥 "+formatFollowers(getFollowersCount(p))+" Followers";document.getElementById("zoomPrice").innerText="₹"+p.price+" • 📸 "+imgs.length+" Photo - Wahi Seller Rate!";document.getElementById("zoomViews").innerText=(Number(p.views||0)+1);let c=calcCommission(p.price||0);document.getElementById("zoomComm").innerHTML=`Size Chuno: Neeche size dabao<br>Price: <b>₹${p.price}</b> - Ek Rupya Bhi Kam Nahi!<br>Owner Commission: <b>₹${c.comm}</b> | Seller ko: <b>₹${c.sellerGets}</b>`;document.getElementById("zoomSizes").innerHTML=sizes.map(s=>`<button class="size-btn ${s===selectedSize?'active':''}" onclick="selectZoomSize(this,'${s}')">${s}</button>`).join("");document.getElementById("zoomModal").classList.add("show");document.body.style.overflow="hidden";try{await updateDoc(doc(db,"products",id),{views:increment(1)});p.views=(Number(p.views||0)+1)}catch(e){}};
 window.changeZoomPhoto=function(i,el){let imgs=getProductImages(currentZoomProduct);document.getElementById("zoomImg").src=imgs[i];document.querySelectorAll("#zoomThumbs img").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active")};
 window.selectZoomSize=function(el,size){selectedSize=size;document.querySelectorAll("#zoomSizes .size-btn").forEach(b=>b.classList.remove("active"));el.classList.add("active")};
 window.closeZoom=function(){document.getElementById("zoomModal").classList.remove("show");document.body.style.overflow=""};
@@ -263,7 +296,7 @@ window.changeAddressFromConfirm=function(){document.getElementById("confirmModal
 window.saveAddressAndGoConfirm=function(){let name=document.getElementById("custNameInput").value.trim();let phone=document.getElementById("custPhoneInput").value.trim();let addr=document.getElementById("custAddrInput").value.trim();if(!name||!/^[0-9]{10}$/.test(phone)||!addr){alert("Naam, Mobile aur Address bharo!");return}let c={name:name,phone:phone,address:addr};saveCustomer(c);pendingCustomer=c;document.getElementById("addrModal").classList.remove("show");showConfirmScreen()};
 function showConfirmScreen(){let p=pendingOrderProduct;let c=pendingCustomer;if(!p||!c)return;document.getElementById("confirmThumb").src=getProductImages(p)[0]||"";document.getElementById("confirmTitle").innerText=p.name;document.getElementById("confirmPrice").innerText="₹"+p.price+" - Wahi Seller Rate!";document.getElementById("confirmSize").innerText="Size: "+pendingOrderSize;document.getElementById("confirmAddrText").innerHTML=`<b>${escapeHTML(c.name)}</b><br>📞 ${escapeHTML(c.phone)}<br>🏠 ${escapeHTML(c.address)}`;document.getElementById("showUpiId").innerText=OWNER_UPI;document.getElementById("confirmCheck").checked=false;document.getElementById("confirmModal").classList.add("show")}
 window.finalConfirmOrder=async function(){if(!document.getElementById("confirmCheck").checked){alert("Pehle Tick Karo!");return}let pm=document.querySelector('input[name="payMethod"]:checked');selectedPayMethod=pm?pm.value:"COD";document.getElementById("confirmModal").classList.remove("show");await finishOrder()};
-async function finishOrder(){try{let p=pendingOrderProduct;let size=pendingOrderSize;let cust=pendingCustomer;if(!p||!cust)return;let c=calcCommission(p.price);let orderId="HB"+Date.now().toString().slice(-6);lastOrderId=orderId;lastUTR="";document.getElementById("utrInput").value="";document.getElementById("utrSavedText").style.display="none";document.getElementById("paySuccessBox").style.display="none";document.getElementById("payPendingBox").style.display="block";try{await addDoc(collection(db,"orders"),{productId:p.id,productName:p.name,price:p.price,size:size,seller:p.seller,sellerUid:p.sellerUid,sellerId:p.sellerId,sellerMobile:p.sellerMobile||"",city:p.city,customerName:cust.name,customerPhone:cust.phone,customerAddress:cust.address,commission:c.comm,sellerGets:c.sellerGets,status:"Pending",paymentMethod:selectedPayMethod,paymentStatus:selectedPayMethod==="UPI"?"Awaiting UTR":"COD",utr:"",productImage:getProductImages(p)[0]||"",createdAt:serverTimestamp()})}catch(e){}let payText="";if(selectedPayMethod==="UPI"){payText=`💳 PAYMENT: ONLINE UPI - PAID ✅\n💰 Amount: ₹${p.price} - Wahi Seller Rate!\n🏦 UPI ID: ${OWNER_UPI}\n🧾 UTR: Awaiting UTR`}else{payText=`💵 PAYMENT: Cash on Delivery\n💰 Cash Amount: ₹${p.price} - Wahi Seller Rate!`}lastWaText=`🔔 NEW ORDER - HANLI BZR - ${selectedPayMethod==="UPI"?"💳 ONLINE PAID":"💵 COD"}\nProduct: ${p.name}\nSize: ${size}\nPrice: ₹${p.price} - Wahi Seller Rate!\nOrder No: ${orderId}\n${payText}\nSeller: ${p.seller} (${p.sellerId}) Mobile: ${p.sellerMobile||""}\nCustomer: ${cust.name} Phone: ${cust.phone} Address: ${cust.address}\nCommission: ₹${c.comm} | Seller ko ₹${c.sellerGets}\nWebsite: ${SITE_URL}`;document.getElementById("waThumb").src=getProductImages(p)[0]||"";document.getElementById("waTitle").innerText=p.name+" - Size "+size;document.getElementById("waPrice").innerText="₹"+p.price+" • "+(selectedPayMethod==="UPI"?"💳 ONLINE PAID":"💵 COD");document.getElementById("waText").value=lastWaText;document.getElementById("waUpiId").innerText=OWNER_UPI;document.getElementById("waPayAmount").innerText="₹"+p.price;let ps=document.getElementById("paySection");if(ps)ps.style.display=selectedPayMethod==="UPI"?"block":"none";document.getElementById("waModal").classList.add("show");document.getElementById("myOrderPhone").value=cust.phone;pendingOrderProduct=null;pendingOrderSize="";pendingCustomer=null;document.getElementById("confirmCheck").checked=false;loadOrders()}catch(e){alert(e.message)}}
+async function finishOrder(){try{let p=pendingOrderProduct;let size=pendingOrderSize;let cust=pendingCustomer;if(!p||!cust)return;let c=calcCommission(p.price);let orderId="HB"+Date.now().toString().slice(-6);lastOrderId=orderId;updateDoc(doc(db,"products",p.id),{orders:increment(1)}).catch(()=>{});lastUTR="";document.getElementById("utrInput").value="";document.getElementById("utrSavedText").style.display="none";document.getElementById("paySuccessBox").style.display="none";document.getElementById("payPendingBox").style.display="block";try{await addDoc(collection(db,"orders"),{productId:p.id,productName:p.name,price:p.price,size:size,seller:p.seller,sellerUid:p.sellerUid,sellerId:p.sellerId,sellerMobile:p.sellerMobile||"",city:p.city,customerName:cust.name,customerPhone:cust.phone,customerAddress:cust.address,commission:c.comm,sellerGets:c.sellerGets,status:"Pending",paymentMethod:selectedPayMethod,paymentStatus:selectedPayMethod==="UPI"?"Awaiting UTR":"COD",utr:"",productImage:getProductImages(p)[0]||"",createdAt:serverTimestamp()})}catch(e){}let payText="";if(selectedPayMethod==="UPI"){payText=`💳 PAYMENT: ONLINE UPI - PAID ✅\n💰 Amount: ₹${p.price} - Wahi Seller Rate!\n🏦 UPI ID: ${OWNER_UPI}\n🧾 UTR: Awaiting UTR`}else{payText=`💵 PAYMENT: Cash on Delivery\n💰 Cash Amount: ₹${p.price} - Wahi Seller Rate!`}lastWaText=`🔔 NEW ORDER - HANLI BZR - ${selectedPayMethod==="UPI"?"💳 ONLINE PAID":"💵 COD"}\nProduct: ${p.name}\nSize: ${size}\nPrice: ₹${p.price} - Wahi Seller Rate!\nOrder No: ${orderId}\n${payText}\nSeller: ${p.seller} (${p.sellerId}) Mobile: ${p.sellerMobile||""}\nCustomer: ${cust.name} Phone: ${cust.phone} Address: ${cust.address}\nCommission: ₹${c.comm} | Seller ko ₹${c.sellerGets}\nWebsite: ${SITE_URL}`;document.getElementById("waThumb").src=getProductImages(p)[0]||"";document.getElementById("waTitle").innerText=p.name+" - Size "+size;document.getElementById("waPrice").innerText="₹"+p.price+" • "+(selectedPayMethod==="UPI"?"💳 ONLINE PAID":"💵 COD");document.getElementById("waText").value=lastWaText;document.getElementById("waUpiId").innerText=OWNER_UPI;document.getElementById("waPayAmount").innerText="₹"+p.price;let ps=document.getElementById("paySection");if(ps)ps.style.display=selectedPayMethod==="UPI"?"block":"none";document.getElementById("waModal").classList.add("show");document.getElementById("myOrderPhone").value=cust.phone;pendingOrderProduct=null;pendingOrderSize="";pendingCustomer=null;document.getElementById("confirmCheck").checked=false;loadOrders()}catch(e){alert(e.message)}}
 window.orderProduct=async function(id,sizeFromZoom){try{let p=allProductsCache.find(x=>x.id===id);if(!p){let snap=await getDoc(doc(db,"products",id));p={id:id,...snap.data()}}let sizes=p.sizes||["Free Size"];let size=sizeFromZoom||sizes[0];if(!sizeFromZoom&&sizes.length>1){let ch=prompt("Size chuno: "+sizes.join(", "),sizes[0]);if(ch)size=ch;else return}pendingOrderProduct=p;pendingOrderSize=size;pendingCustomer=null;let saved=getSavedCustomer();if(saved){pendingCustomer=saved;showConfirmScreen()}else{document.getElementById("addrModal").classList.add("show")}}catch(e){alert(e.message)}};
 window.loadOrders=async function(){try{let snap=await getDocs(collection(db,"orders"));allOrdersCache=[];snap.forEach(d=>{allOrdersCache.push({id:d.id,...d.data()})});updateAdminAlert();renderOrders()}catch(e){document.getElementById("orderList").innerHTML="<p>Order load nahi hue: "+e.message+"</p>"}};
 window.filterOrders=function(s){orderFilter=s;renderOrders()};
@@ -322,7 +355,32 @@ const ini=n=>esc((String(n||"?").trim()[0]||"?").toUpperCase());
 const num=n=>{n=Number(n||0);return n>=1000000?(n/1000000).toFixed(1)+"M":n>=1000?(n/1000).toFixed(1)+"k":String(n)};
 const tms=x=>{try{return x&&x.toMillis?x.toMillis():0}catch(e){return 0}};
 const dstr=x=>{try{const d=x.toDate();return d.getDate()+"/"+(d.getMonth()+1)}catch(e){return "abhi"}};
-let reels=[],io=null,muted=true,seen={},pendingReel=null,P=null,curCmt=null;
+let reels=[],io=null,muted=true,seen={},pendingReel=null,P=null,curCmt=null,curW=null;
+const MODES={fy:"🔥 For You",new:"🆕 Latest",fol:"👥 Following"};
+let mode=jget("hanliReelMode","fy");if(!MODES[mode])mode="fy";
+const isViral=r=>((r.likes||0)*3+(r.comments||0)*5+(r.shares||0)*8>=100)||((r.views||0)>=500);
+/* ===== ALGORITHM: har reel ko score milta hai ===== */
+function rankReels(list){
+ const now=Date.now(),fl=jget("hanliReelFollowed",[]),sn=jget("hanliReelSeen",[]);
+ const score=r=>{
+  const v=r.views||0,l=r.likes||0,c=r.comments||0,s=r.shares||0;
+  const hrs=Math.max(0,(now-(tms(r.createdAt)||now))/3600000);
+  const eng=(l*3+c*5+s*8)/(v+10);                       // quality: dekhne walon me kitno ko pasand aayi
+  const pop=Math.log10(v+l*3+c*5+s*8+1);                // popularity
+  const fresh=(v<30&&hrs<72)?6:0;                       // nayi reel ko pehla mauka (test audience)
+  const fol=fl.includes(r.uid)?4:0;                     // jinhe follow karte ho unki reel upar
+  const pl=r.plays||0;                                  // WATCH TIME signals (kitni der dekha)
+  const avgW=(pl>=3&&r.dur>0)?Math.min(1.5,(r.watchMs/1000/pl)/r.dur):0.5;
+  const compR=pl>=3?(r.completes||0)/pl:0.3;            // kitno ne poori dekhi
+  const skipR=pl>=3?(r.skips||0)/pl:0.3;                // kitno ne turant scroll kar di
+  const repR=pl>=3?(r.replays||0)/pl:0;                 // kitno ne dobara dekhi
+  const watch=avgW*6+compR*6+repR*8-skipR*6;
+  let x=(eng*10+pop+fresh+fol+watch)/Math.pow(hrs/24+1,0.8);  // purani reel ka score dheere dheere ghatta hai
+  if(sn.includes(r.id))x*=0.15;                         // dekhi hui reel neeche
+  return x*(0.9+Math.random()*0.2);                     // thoda random taaki feed har baar alag lage
+ };
+ return list.map(r=>({r:r,x:score(r)})).sort((a,b)=>b.x-a.x).map(o=>o.r);
+}
 const uCache={};
 async function getUser(uid){if(uCache[uid])return uCache[uid];let u={};try{const g=await getDoc(doc(db,"reelUsers",uid));if(g.exists())u=g.data()}catch(e){}uCache[uid]=u;return u}
 function hydrateAv(root){
@@ -331,11 +389,16 @@ function hydrateAv(root){
 }
 
 async function loadReels(){
+ endWatch();
  const feed=$("reelFeed");
  feed.innerHTML='<p style="color:#fff;text-align:center;padding:90px 20px">Reels load ho rahi hain...</p>';
  try{
-  const s=await getDocs(query(collection(db,"reels"),orderBy("createdAt","desc"),limit(30)));
-  reels=s.docs.map(d=>({id:d.id,...d.data()}));
+  const s=await getDocs(query(collection(db,"reels"),orderBy("createdAt","desc"),limit(100)));
+  const all=s.docs.map(d=>({id:d.id,...d.data()}));
+  if(mode==="fol"){const fl=jget("hanliReelFollowed",[]);reels=all.filter(r=>fl.includes(r.uid))}
+  else if(mode==="new")reels=all;
+  else reels=rankReels(all);
+  reels=reels.slice(0,40);
   if(pendingReel&&!reels.find(x=>x.id===pendingReel)){
    try{const g=await getDoc(doc(db,"reels",pendingReel));if(g.exists())reels.unshift({id:g.id,...g.data()})}catch(e){}
   }
@@ -345,10 +408,10 @@ async function loadReels(){
 }
 function renderReels(){
  const feed=$("reelFeed");
- if(!reels.length){feed.innerHTML='<div style="color:#fff;text-align:center;padding:100px 20px"><div style="font-size:50px">🎬</div><p>Abhi koi reel nahi hai.<br>Pehli reel tum daalo!</p></div>';return}
+ if(!reels.length){feed.innerHTML='<div style="color:#fff;text-align:center;padding:100px 20px"><div style="font-size:50px">🎬</div><p>'+(mode==="fol"?"Following me abhi koi reel nahi.<br>Kisi ko Follow karo!":"Abhi koi reel nahi hai.<br>Pehli reel tum daalo!")+'</p></div>';return}
  const lk=jget("hanliReelLiked",[]),fl=jget("hanliReelFollowed",[]),me=cust();
  feed.innerHTML=reels.map(r=>{const f=fl.includes(r.uid);const own=me&&me.phone===r.uid;return `<div class="reel" data-id="${r.id}">
-<video src="${esc(r.videoUrl)}" loop playsinline muted preload="metadata"></video><div class="reel-heart">❤️</div>
+<video src="${esc(r.videoUrl)}" loop playsinline muted preload="metadata"></video><div class="reel-heart">❤️</div>${isViral(r)?'<div class="reel-viral">🔥 Viral</div>':""}
 <div class="reel-side">
 <button class="reel-like" onclick="reelLike('${r.id}')">${lk.includes(r.id)?"❤️":"🤍"}</button><small id="rlc-${r.id}">${r.likes||0}</small>
 <button onclick="reelComments('${r.id}')">💬</button><small id="rcc-${r.id}">${r.comments||0}</small>
@@ -359,8 +422,8 @@ function renderReels(){
  if(io)io.disconnect();
  io=new IntersectionObserver(es=>es.forEach(e=>{
   const v=e.target.querySelector("video");
-  if(e.isIntersecting&&e.intersectionRatio>=.6){v.muted=muted;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});countView(e.target.dataset.id)}
-  else v.pause();
+  if(e.isIntersecting&&e.intersectionRatio>=.6){v.muted=muted;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});startWatch(e.target.dataset.id,v);countView(e.target.dataset.id)}
+  else{v.pause();if(curW&&curW.id===e.target.dataset.id)endWatch()}
  }),{root:feed,threshold:[0,.6,1]});
  feed.querySelectorAll(".reel").forEach(el=>{io.observe(el);tapBind(el)});
  hydrateAv(feed);
@@ -384,8 +447,41 @@ async function setLike(id,add){
 }
 function likeOnce(id){if(!jget("hanliReelLiked",[]).includes(id))setLike(id,true)}
 window.reelLike=id=>setLike(id,!jget("hanliReelLiked",[]).includes(id));
+/* ===== WATCH TIME TRACKING ===== */
+function startWatch(id,v){
+ if(curW&&curW.id===id)return;
+ endWatch();
+ const w={id:id,v:v,acc:0,last:v.currentTime||0};
+ w.h=()=>{
+  const t=v.currentTime,d=v.duration;let dt=t-w.last;
+  if(dt<0&&isFinite(d))dt=(d-w.last)+t;      // video loop hui (replay)
+  if(dt>0&&dt<2)w.acc+=dt;
+  w.last=t;
+ };
+ v.addEventListener("timeupdate",w.h);
+ curW=w;
+}
+function endWatch(){
+ const w=curW;if(!w)return;curW=null;
+ w.v.removeEventListener("timeupdate",w.h);
+ const d=isFinite(w.v.duration)?w.v.duration:0,acc=w.acc;
+ const sk=acc<1.5?1:0,full=(d>0&&acc>=d*0.9)?1:0,rp=(d>0&&acc>=d*1.5)?1:0;
+ const ms=Math.round(Math.min(acc,d>0?d*5:acc)*1000);
+ const r=reels.find(x=>x.id===w.id);
+ if(r){r.watchMs=(r.watchMs||0)+ms;r.plays=(r.plays||0)+1;r.completes=(r.completes||0)+full;r.skips=(r.skips||0)+sk;r.replays=(r.replays||0)+rp;if(d>0)r.dur=Math.round(d)}
+ const up={watchMs:increment(ms),plays:increment(1),completes:increment(full),skips:increment(sk),replays:increment(rp)};
+ if(d>0)up.dur=Math.round(d);
+ updateDoc(doc(db,"reels",w.id),up).catch(()=>{});
+}
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){endWatch();return}
+ if(!$("reels").classList.contains("active"))return;
+ const feed=$("reelFeed"),i=Math.round(feed.scrollTop/Math.max(1,feed.clientHeight)),el=feed.querySelectorAll(".reel")[i];
+ if(el){const v=el.querySelector("video");v.play().catch(()=>{});startWatch(el.dataset.id,v)}
+});
 async function countView(id){
  if(seen[id])return;seen[id]=1;
+ let sn=jget("hanliReelSeen",[]);if(!sn.includes(id)){sn.push(id);if(sn.length>300)sn=sn.slice(-300);jset("hanliReelSeen",sn)}
  const r=reels.find(x=>x.id===id);if(r){r.views=(r.views||0)+1;const e=$("rvc-"+id);if(e)e.textContent=r.views}
  try{await updateDoc(doc(db,"reels",id),{views:increment(1)})}catch(e){}
 }
@@ -413,6 +509,10 @@ window.reelFollow=async uid=>{
   await setDoc(doc(db,"reelUsers",uid),{followers:increment(has?-1:1)},{merge:true});
   await setDoc(doc(db,"reelUsers",me.phone),{following:increment(has?-1:1),name:me.name,phone:me.phone},{merge:true});
  }catch(e){}
+};
+window.reelMode=()=>{
+ mode=mode==="fy"?"new":mode==="new"?"fol":"fy";
+ jset("hanliReelMode",mode);$("reelMode").textContent=MODES[mode];loadReels();
 };
 window.reelMute=()=>{
  muted=!muted;
@@ -531,8 +631,8 @@ window.rpDelReel=async id=>{
 function renderProfile(){
  if(!P)return;
  const me=cust(),own=!!(me&&me.phone===P.uid),fl=jget("hanliReelFollowed",[]).includes(P.uid);
- let tv=0,tl=0,ts=0,tc=0,best=null;
- P.reels.forEach(r=>{tv+=r.views||0;tl+=r.likes||0;ts+=r.shares||0;tc+=r.comments||0;if(!best||(r.views||0)>(best.views||0))best=r});
+ let tv=0,tl=0,ts=0,tc=0,tw=0,tp=0,tcp=0,best=null;
+ P.reels.forEach(r=>{tv+=r.views||0;tl+=r.likes||0;ts+=r.shares||0;tc+=r.comments||0;tw+=r.watchMs||0;tp+=r.plays||0;tcp+=r.completes||0;if(!best||(r.views||0)>(best.views||0))best=r});
  const st=(n,l)=>'<div class="rp-st"><b>'+num(n)+'</b><span>'+l+'</span></div>';
  const bx=(i,l,n)=>'<div class="rp-box"><div>'+i+'</div><b>'+num(n)+'</b><span>'+l+'</span></div>';
  let h='<div class="rp-head"><div class="rp-av'+(own?' rp-own':'')+'"'+(own?' onclick="rpPhotoPick()"':'')+(P.photo?' style="background-image:url(\''+P.photo+'\');background-size:cover;background-position:center"':'')+'>'+(P.photo?'':ini(P.name))+'</div><div class="rp-stats">'+st(P.posts,"Posts")+st(P.reels.length,"Reels")+st(P.followers,"Followers")+st(P.following,"Following")+'</div></div>';
@@ -542,7 +642,7 @@ function renderProfile(){
  else h+='<div class="rp-btns"><button class="'+(fl?'rp-on':'rp-follow')+'" onclick="reelFollow(\''+esc(P.uid)+'\')">'+(fl?'Following':'+ Follow')+'</button><button onclick="rpShare()">↗ Share</button></div>';
  h+='<div class="rp-tabs"><button class="'+(P.tab==="reels"?"on":"")+'" onclick="rpTab(\'reels\')">🎬 Reels</button>'+(own?'<button class="'+(P.tab==="dash"?"on":"")+'" onclick="rpTab(\'dash\')">📊 Dashboard</button>':'')+'</div>';
  if(P.tab==="dash"&&own){
-  h+='<div class="rp-dash">'+bx("👁️","Total Views",tv)+bx("❤️","Total Likes",tl)+bx("💬","Comments",tc)+bx("↗","Shares",ts)+bx("👥","Followers",P.followers)+bx("➕","Following",P.following)+bx("🎬","Total Reels",P.reels.length)+bx("📦","Total Posts",P.posts)+'</div>';
+  h+='<div class="rp-dash">'+bx("👁️","Total Views",tv)+bx("❤️","Total Likes",tl)+bx("💬","Comments",tc)+bx("↗","Shares",ts)+bx("👥","Followers",P.followers)+bx("➕","Following",P.following)+bx("🎬","Total Reels",P.reels.length)+bx("📦","Total Posts",P.posts)+bx("⏱️","Watch Time (min)",Math.round(tw/60000))+bx("✅","Poori Dekhi %",tp?Math.round(tcp/tp*100):0)+'</div>';
   if(best&&P.reels.length)h+='<div class="rp-best">🏆 Sabse Hit Reel: <b>'+esc(best.caption||"Reel")+'</b><br>👁️ '+num(best.views)+' • ❤️ '+num(best.likes)+'</div>';
   h+='<h4 class="rp-h4">Meri Reels</h4>'+(P.reels.length?P.reels.map(r=>'<div class="rp-row"><video src="'+esc(r.videoUrl)+'#t=0.1" muted playsinline preload="metadata" onclick="goToReel(\''+r.id+'\')"></video><div style="flex:1;min-width:0"><b class="rp-cap">'+esc(r.caption||"Reel")+'</b><p>👁️ '+num(r.views)+' ❤️ '+num(r.likes)+' 💬 '+num(r.comments)+' ↗ '+num(r.shares)+'</p></div><button class="cmt-del" onclick="rpDelReel(\''+r.id+'\')">🗑️</button></div>').join(""):'<p class="cmt-empty">Abhi koi reel nahi hai.</p>');
  }else{
@@ -572,10 +672,11 @@ window.reelPost=async()=>{
  }catch(e){$("reelProg").textContent="";alert("Upload nahi hua: "+e.message+"\n\nCloudinary me upload preset Unsigned hona chahiye.")}
  btn.disabled=false;
 };
+$("reelMode").textContent=MODES[mode];
 $("cmtModal").addEventListener("click",e=>{if(e.target.id==="cmtModal")reelCmtClose()});
 $("cmtInput").addEventListener("keydown",e=>{if(e.key==="Enter")reelCmtPost()});
 const _sp=window.showPage;
-window.showPage=function(p){_sp(p);if(p==="reels")loadReels();else document.querySelectorAll("#reelFeed video").forEach(v=>v.pause())};
+window.showPage=function(p){_sp(p);if(p==="reels")loadReels();else{endWatch();document.querySelectorAll("#reelFeed video").forEach(v=>v.pause())}};
 /* ===== DEEP LINK: ?reel=ID ya ?user=PHONE ===== */
 {const qs=new URLSearchParams(location.search);
  if(qs.get("reel")){pendingReel=qs.get("reel");setTimeout(()=>showPage("reels"),700)}
