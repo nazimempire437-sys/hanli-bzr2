@@ -681,5 +681,60 @@ window.showPage=function(p){_sp(p);if(p==="reels")loadReels();else{endWatch();do
 {const qs=new URLSearchParams(location.search);
  if(qs.get("reel")){pendingReel=qs.get("reel");setTimeout(()=>showPage("reels"),700)}
  else if(qs.get("user")){setTimeout(()=>{showPage("reels");openReelProfile(qs.get("user"))},700)}}
+</script><script type="module">
+import {getApp} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+import {getAuth} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+const app=getApp(),auth=getAuth(app),db=getFirestore(app);
+const SITE="https://nazimempire437-sys.github.io/hanli-bzr2/";
+
+/* 1. Instagram button hatao */
+document.querySelectorAll('.bottom-nav a[href*="instagram"]').forEach(e=>e.remove());
+
+/* 2. Dukaan khulte hi uska ID yaad rakho */
+let shopUid="";
+const _os=window.openShop;
+window.openShop=function(u,n,c,i){shopUid=u;return _os(u,n,c,i)};
+
+/* 3. Seller apni dukaan dekhe */
+window.openMyShop=function(){
+  const u=auth.currentUser;if(!u)return;
+  const g=id=>document.getElementById(id).innerText;
+  window.openShop(u.uid,g("dashName"),g("dashCity"),g("dashId"));
+};
+
+/* 4. Dukaan ka link share */
+window.shareCurrentShop=function(){
+  if(!shopUid)return;
+  const name=(document.getElementById("shopName").innerText||"").replace("🏪 ","");
+  const text="🏪 "+name+" Ka Catalogue\n👇 Saare products yahan dekho:\n"+SITE+"?shop="+shopUid;
+  if(navigator.share){navigator.share({title:name,text:text}).catch(()=>{})}
+  else{window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank")}
+};
+
+/* 5. Seller dashboard me Link Copy button */
+window.copyMyShopLink=function(){
+  const u=auth.currentUser;if(!u)return;
+  const l=SITE+"?shop="+u.uid;
+  if(navigator.clipboard){navigator.clipboard.writeText(l).then(()=>alert("✅ Dukaan Ka Link Copy Ho Gaya!\n\n"+l+"\n\nAb Instagram / YouTube pe paste karo.")).catch(()=>prompt("Link Copy Karo:",l))}
+  else{prompt("Link Copy Karo:",l)}
+};
+const mb=document.querySelector('button[onclick="openMyShop()"]');
+if(mb)mb.insertAdjacentHTML("afterend",'<button class="mainbtn green" onclick="copyMyShopLink()">🔗 Meri Dukaan Ka Link Copy Karo</button>');
+
+/* 6. Link khulte hi seller ki dukaan dikhao */
+const sp=new URLSearchParams(location.search).get("shop");
+if(sp){
+  let t=0;
+  const w=setInterval(async()=>{
+    t++;
+    if(document.querySelector("#homeProducts .product")||t>40){
+      clearInterval(w);
+      let name="Dukaan",city="",sid="";
+      try{const s=await getDoc(doc(db,"sellers",sp));if(s.exists()){const d=s.data();name=d.name||name;city=d.city||"";sid=d.sellerId||""}}catch(e){}
+      window.openShop(sp,name,city,sid);
+    }
+  },250);
+}
 </script>
 </body></html>
