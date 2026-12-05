@@ -78,20 +78,43 @@ let ds=document.getElementById("dashShipped");if(ds)ds.innerText=shippedCount+" 
 let totalSale=0,totalComm=0,toSeller=0,totalPaidOnline=0,totalCod=0;list.forEach(o=>{totalSale+=Number(o.price||0);totalComm+=Number(o.commission||0);toSeller+=Number(o.sellerGets||0);if(o.paymentMethod==="UPI")totalPaidOnline+=Number(o.price||0);else totalCod+=Number(o.price||0)});document.getElementById("totalOrders").innerText=list.length;document.getElementById("totalSale").innerText=totalSale;document.getElementById("totalComm").innerText=totalComm;document.getElementById("toSeller").innerText=toSeller;let tpo=document.getElementById("totalPaidOnline");if(tpo)tpo.innerText=totalPaidOnline;let tc=document.getElementById("totalCod");if(tc)tc.innerText=totalCod;if(isSellerView){renderSellerOrders(list);return}if(list.length==0){document.getElementById("orderList").innerHTML="<p>Koi order nahi hai.</p>";return}document.getElementById("orderList").innerHTML=list.map(o=>`<div class="box"><b>${escapeHTML(o.productName||"Product")} - Size: ${escapeHTML(o.size||"")}</b> <span class="badge badge-${o.status}">${o.status}</span><br><p>Price: ₹${o.price} | ${o.paymentMethod||"COD"}</p></div>`).join("")}
 window.changeOrderStatus=async function(id,newStatus){if(newStatus!=="Accepted"&&newStatus!=="Rejected"){alert("Shipping aur Delivery Courier Boy karega.");return}if(!currentSeller){alert("Pehle Seller Login karo!");return}await updateDoc(doc(db,"orders",id),{status:newStatus});loadOrders()};
 
-// ✅ FINAL LABEL - SELLER KA NUMBER 100% NAHI AAYEGA - CUSTOMER KA BHI MASKED
-window.printLabel=function(id,who){
+/* ===== LABEL KI SECRET KEY =====
+   Har order ki ek alag secret key banti hai (orderKeys collection) aur sirf label ke QR me hoti hai.
+   Courier bina label scan kiye ye key nahi jaan sakta, isliye bina scan Ship nahi ho sakta. */
+async function getOrderKey(id){
+  const ref=doc(db,"orderKeys",id);
+  const snap=await getDoc(ref);
+  if(snap.exists()&&snap.data().key)return snap.data().key;
+  const a=new Uint8Array(18);crypto.getRandomValues(a);
+  const key=Array.from(a,b=>b.toString(16).padStart(2,"0")).join("");
+  await setDoc(ref,{key:key,sellerUid:auth.currentUser.uid,at:Date.now()});
+  return key;
+}
+
+// ✅ FINAL LABEL - SELLER KA NUMBER 100% NAHI AAYEGA - CUSTOMER KA BHI MASKED - QR ME SECRET KEY
+window.printLabel=async function(id,who){
   let o=allOrdersCache.find(x=>x.id===id);
   if(!o){alert("Order load ho raha hai, dobara dabao!");loadOrders();return}
+  let w=null;
+  try{w=window.open('','_blank')}catch(e){}
+  if(!w){alert("Popup Block ho gaya - Browser me Allow karo");return}
+  try{w.document.write('<p style="font-family:Arial;padding:20px">⏳ Label ban raha hai...</p>')}catch(e){}
   let img=getOrderImage(o);
   let isCustomer=(who==="customer");
+  let qrText="HB:"+o.id;
+  if(!isCustomer){
+    try{const key=await getOrderKey(o.id);qrText="HB:"+o.id+":"+key}
+    catch(e){try{w.close()}catch(e2){}alert("Label ki secret key nahi ban payi: "+e.message+"\n\nFirebase Rules (FILE-3) Publish kiye ho?");return}
+  }
   let title=isCustomer?"HANLI BZR - MERA ORDER / LABEL":"HANLI BZR - LABEL - SELLER COPY";
   let payStamp="";
   if(o.paymentMethod==="UPI"){payStamp=`<div style="background:#D1FAE5;border:3px solid #065F46;padding:12px;text-align:center;border-radius:8px;margin:10px 0"><h2 style="color:#065F46;margin:0">💳 ONLINE PAID ✅</h2><p style="font-size:16px;font-weight:800;margin:5px 0">CASH MAT LENA! Paisa Bank Me Aa Gaya Hai!</p><p>Amount: ₹${o.price}</p></div>`}
   else{payStamp=`<div style="background:#FEF3C7;border:3px solid #92400E;padding:12px;text-align:center;border-radius:8px;margin:10px 0"><h2 style="color:#92400E;margin:0">💵 COD - CASH ON DELIVERY</h2><p style="font-size:16px;font-weight:800;margin:5px 0">Delivery Pe Customer Se ₹${o.price} Cash Lena Hai!</p></div>`}
   // SELLER KA MOBILE YAHAN KAHIN NAHI HAI - SIRF NAAM + ID
   // CUSTOMER KA NUMBER BHI MASKED HAI - 90XXXXXX19
-  let html=`<html><body><div style="border:2px solid #000;padding:15px;font-family:Arial;max-width:480px;margin:0 auto"><h2 style="text-align:center">${title}</h2><div style="display:flex;justify-content:space-around;align-items:center;margin:10px 0"><img src="${img}" style="width:120px;height:150px;object-fit:cover"><div style="text-align:center"><div id="qr" style="display:flex;justify-content:center"></div><p style="font-size:11px;font-weight:700;margin-top:4px">📱 Courier Scan Karega</p></div></div><p><b>To:</b><br>${escapeHTML(o.customerName)}<br>${escapeHTML(o.customerAddress)}<br>📞 ${maskPhone(o.customerPhone)} <span style="font-size:11px;color:#666">(Poora number Courier App me hai)</span></p><p><b>Product:</b> ${escapeHTML(o.productName)} - Size ${escapeHTML(o.size)} - ₹${o.price}<br><b>Order No:</b> ${escapeHTML(o.id)}<br><b>Seller:</b> ${escapeHTML(o.seller)} - ID: ${escapeHTML(o.sellerId)}<br><b>Status:</b> ${escapeHTML(o.status)}</p>${payStamp}<button onclick="window.print()" style="padding:12px;width:100%;background:#0B3D2E;color:#fff;border:0;border-radius:8px;font-size:16px">Print Karo / PDF Save Karo</button></div><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script><script>new QRCode(document.getElementById("qr"),{text:"HB:${o.id}",width:120,height:120})<\/script></body></html>`;
-  try{let w=window.open('','_blank');if(w){w.document.write(html);w.document.close();if(!isCustomer)markLabelDone(id);return}}catch(e){alert("Popup Block ho gaya - Browser me Allow karo")}
+  let html=`<html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><div style="border:2px solid #000;padding:15px;font-family:Arial;max-width:480px;margin:0 auto"><h2 style="text-align:center">${title}</h2><div style="display:flex;justify-content:space-around;align-items:center;margin:10px 0"><img src="${img}" style="width:110px;height:140px;object-fit:cover"><div style="text-align:center"><div id="qr" style="display:flex;justify-content:center;background:#fff;padding:6px"></div><p style="font-size:11px;font-weight:700;margin-top:4px">📱 Courier Scan Karega</p></div></div><p><b>To:</b><br>${escapeHTML(o.customerName)}<br>${escapeHTML(o.customerAddress)}<br>📞 ${maskPhone(o.customerPhone)} <span style="font-size:11px;color:#666">(Poora number Courier App me hai)</span></p><p><b>Product:</b> ${escapeHTML(o.productName)} - Size ${escapeHTML(o.size)} - ₹${o.price}<br><b>Order No:</b> ${escapeHTML(o.id)}<br><b>Seller:</b> ${escapeHTML(o.seller)} - ID: ${escapeHTML(o.sellerId)}<br><b>Status:</b> ${escapeHTML(o.status)}</p>${payStamp}<button onclick="window.print()" style="padding:12px;width:100%;background:#0B3D2E;color:#fff;border:0;border-radius:8px;font-size:16px">Print Karo / PDF Save Karo</button></div><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script><script>new QRCode(document.getElementById("qr"),{text:"${qrText}",width:170,height:170,correctLevel:QRCode.CorrectLevel.M})<\/script></body></html>`;
+  try{w.document.open();w.document.write(html);w.document.close()}catch(e){alert("Label khul nahi paya. Dobara try karo.");return}
+  if(!isCustomer)markLabelDone(id);
 };
 
 window.copyMyShopLink=function(){if(!currentSeller)return;let l=SITE_URL+"?shop="+currentSeller.uid;if(navigator.clipboard){navigator.clipboard.writeText(l).then(()=>alert("✅ Dukaan Ka Link Copy Ho Gaya!\n\n"+l)).catch(()=>prompt("Link Copy Karo:",l))}else{prompt("Link Copy Karo:",l)}};
