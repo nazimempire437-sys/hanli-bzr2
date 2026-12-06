@@ -138,12 +138,14 @@ function renderSellerOrders(list){
   const toDownload=list.filter(o=>o.status==="Accepted" && !o.labelDone);
   const ready=list.filter(o=>o.status==="Accepted" && o.labelDone);
   const shipped=list.filter(o=>o.status==="Shipped");
+  const delivered=list.filter(o=>o.status==="Delivered");
   const sec=(t,arr,ex)=>arr.length?`<h3 class="title">${t} (${arr.length})</h3>`+arr.map(o=>sCard(o,ex(o))).join(""):"";
   let h="";
   h+=sec("🆕 Pending - Accept Karo",pend,o=>`<div style="display:flex;gap:8px;margin-top:10px"><button class="green" style="flex:1" onclick="changeOrderStatus('${o.id}','Accepted')">Accept Karo</button><button class="red" style="flex:1" onclick="changeOrderStatus('${o.id}','Rejected')">Reject</button></div>`);
   h+=sec("🏷️ Label Download Karna Hai",toDownload,o=>`<button class="label-btn" onclick="printLabel('${o.id}','seller')">🏷️ Label Download Karo</button><div style="font-size:12px;color:#92400E;text-align:center;margin-top:6px">Label nikaal ke packet pe lagao, fir ye Ready To Ship me chala jayega</div>`);
   h+=sec("📦 Ready To Ship - Courier Lene Aayega",ready,o=>{let count=o.labelDownloadCount||1;return `<div class="ready-box">✅ Label Download Ho Gaya - ${count} baar<br><b>Courier ab Scan karke le jayega</b></div><button class="label-btn2" onclick="printLabel('${o.id}','seller')">🔄 Label Dobara Download Karo</button><p style="font-size:12px;text-align:center;color:#555;margin-top:6px">Label fat gaya? Dobara nikaal lo - Chahe jitni baar!</p>`;});
   h+=sec("🚚 Shipped - Courier Le Gaya",shipped,o=>{return `<div class="shipped-box">🚚 Courier ne Scan karke le liya hai<br><b>Ab ye Ready To Ship me nahi dikhega</b><br>Courier: ${escapeHTML(o.courierName||"Courier Boy")}</div><button class="label-btn2" onclick="printLabel('${o.id}','seller')">🔄 Label Dobara Download Karo</button>`;});
+  h+=sec("✅ Delivered - Bill Download Karo",delivered,o=>"");
   if(!h)h='<p style="text-align:center;color:#888;padding:30px 10px">Abhi koi naya order nahi hai.</p>';
   const a=document.getElementById("orderList");if(a)a.innerHTML=h;
   const b=document.getElementById("sellerInlineOrders");if(b)b.innerHTML=h;
